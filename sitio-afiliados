@@ -1,0 +1,730 @@
+/* ===== Colores: cambialos acá para adaptar el sitio ===== */
+:root {
+  --primario: #1f2a37;
+  --primario-claro: #334155;
+  --acento: #f97316;
+  --acento-oscuro: #ea580c;
+  --fondo: #f4f5f7;
+  --tarjeta: #ffffff;
+  --texto: #1e293b;
+  --suave: #64748b;
+  --radio: 14px;
+  --sombra: 0 4px 18px rgba(15, 23, 42, 0.08);
+  --sombra-hover: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--primario);
+  border-bottom: 3px solid var(--acento);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span { color: var(--acento); }
+
+.nav { display: flex; gap: 22px; }
+
+.nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover { color: #fff; }
+
+/* ===== Hero ===== */
+.hero {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px),
+    linear-gradient(135deg, var(--primario) 0%, var(--primario-claro) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 80px 0 96px;
+}
+
+.hero-kicker {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.18);
+  color: #fdba74;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 0 auto 16px;
+  max-width: 780px;
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin: 0 auto 32px;
+  max-width: 620px;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-hero,
+.btn-oferta {
+  background: var(--acento);
+  color: #fff;
+}
+
+.btn-hero:hover,
+.btn-oferta:hover { background: var(--acento-oscuro); }
+
+.btn-oferta { width: 100%; }
+
+/* ===== Filtros ===== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -26px 0 32px;
+  position: relative;
+}
+
+.filtro {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+
+.filtro.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ===== Grid de productos ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding-bottom: 64px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #e2e8f0;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.card-cat {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--acento-oscuro);
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.card-desc {
+  flex: 1;
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  color: var(--suave);
+}
+
+.card-precio {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.card-precio span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--suave);
+}
+
+.error-carga {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border-radius: var(--radio);
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #7c2d12;
+}
+
+/* ===== Por qué confiar ===== */
+.por-que {
+  background: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.por-que h2 { margin-top: 0; }
+
+.puntos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.punto-icono { font-size: 2rem; }
+
+.punto h3 { margin: 8px 0 6px; }
+
+.punto p {
+  margin: 0;
+  color: var(--suave);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--primario);
+  color: #cbd5e1;
+  padding: 44px 0 28px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.logo-footer {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.aviso {
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-links a:hover { text-decoration: underline; }
+
+.copy {
+  margin: 0;
+  opacity: 0.6;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 700px) {
+  .puntos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .nav { gap: 14px; font-size: 0.9rem; }
+  .hero { padding: 56px 0 76px; }
+  .hero-sub { font-size: 1rem; }
+  .btn-hero { width: 100%; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .filtros {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .filtro { flex: 0 0 auto; }
+}
+
+@media (max-width: 380px) {
+  .nav a:last-child { display: none; }
+}
+
+/* ===== Aviso de afiliados ===== */
+.aviso-afiliados {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-left: 5px solid var(--acento);
+  color: #7c2d12;
+  font-size: 0.95rem;
+}
+
+.aviso-afiliados p { margin: 0; }
+
+.aviso-afiliados a {
+  color: var(--acento-oscuro);
+  font-weight: 600;
+}
+
+.aviso-icono { font-size: 1.2rem; line-height: 1.4; }
+
+/* ===== Páginas de texto (privacidad) ===== */
+.pagina-texto {
+  max-width: 760px;
+  margin: 40px auto 64px;
+  padding: 32px 28px;
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.pagina-texto h1 {
+  margin-top: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.pagina-texto h2 {
+  margin: 32px 0 8px;
+  font-size: 1.25rem;
+  scroll-margin-top: 80px;
+}
+
+.pagina-texto a:not(.btn) { color: var(--acento-oscuro); }
+
+.pagina-texto .actualizado {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .pagina-texto {
+    margin: 20px 0 40px;
+    padding: 24px 18px;
+  }
+}
+
+/* ===== Página de contacto ===== */
+.contacto-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0 8px;
+}
+
+.pagina-texto a.contacto-opcion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pagina-texto a.contacto-opcion:hover {
+  border-color: var(--acento);
+  box-shadow: var(--sombra);
+}
+
+.contacto-icono { font-size: 1.8rem; }
+
+.contacto-dato {
+  display: block;
+  color: var(--suave);
+  font-size: 0.92rem;
+  word-break: break-all;
+}
+
+.contacto-notas {
+  padding-left: 20px;
+  color: var(--suave);
+}
+
+.contacto-notas li { margin-bottom: 8px; }
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto · TallerOnline</title>
+  <meta name="description" content="Escribime si tenés dudas sobre algún curso de mecánica o sobre esta página.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔧 Taller<span>Online</span></a>
+      <nav class="nav">
+        <a href="index.html#cursos">Cursos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="pagina-texto">
+      <h1>Contacto</h1>
+      <p>
+        ¿Tenés una duda sobre algún curso, encontraste un enlace que no funciona
+        o querés sugerir un curso para agregar? Escribime por donde te quede más cómodo.
+      </p>
+
+      <div class="contacto-opciones">
+        <!-- ===== CAMBIÁ ACÁ TU CORREO (está 2 veces en la línea de abajo) ===== -->
+        <a class="contacto-opcion" href="mailto:contacto@ejemplo.com?subject=Consulta%20desde%20TallerOnline">
+          <span class="contacto-icono" aria-hidden="true">✉️</span>
+          <span>
+            <strong>Correo electrónico</strong>
+            <span class="contacto-dato">contacto@ejemplo.com</span>
+          </span>
+        </a>
+
+        <!-- ===== WHATSAPP (opcional) =====
+             Poné tu número con código de país, sin +, espacios ni guiones.
+             Ejemplos: Argentina 5491123456789 · México 5215512345678 · Paraguay 595981123456
+             Si no querés WhatsApp, borrá todo este bloque: desde este comentario hasta el cierre del enlace (la línea que dice solo "a" con barra). -->
+        <a class="contacto-opcion" href="https://wa.me/000000000000?text=Hola%2C%20te%20escribo%20desde%20TallerOnline" target="_blank" rel="noopener">
+          <span class="contacto-icono" aria-hidden="true">💬</span>
+          <span>
+            <strong>WhatsApp</strong>
+            <span class="contacto-dato">Escribime un mensaje</span>
+          </span>
+        </a>
+      </div>
+
+      <h2>Antes de escribir</h2>
+      <ul class="contacto-notas">
+        <li>
+          <strong>Problemas con un curso que ya compraste</strong> (acceso, pagos, reembolsos):
+          escribile directamente a la plataforma donde lo compraste. Esta página solo recomienda
+          cursos; no los vende ni maneja los pagos.
+        </li>
+        <li>
+          Respondo lo antes posible, normalmente en pocos días.
+        </li>
+      </ul>
+
+      <a href="index.html" class="btn btn-hero volver">← Volver a los cursos</a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="aviso">
+        <strong>Aviso de afiliados:</strong> algunos enlaces de este sitio son de afiliados.
+        Si comprás un curso a través de ellos, puedo recibir una comisión sin costo extra para vos.
+      </p>
+      <nav class="footer-links">
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Política de privacidad</a>
+      </nav>
+      <p class="copy">© <span id="anio">2026</span> TallerOnline. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TallerOnline · Cursos de mecánica online seleccionados</title>
+  <meta name="description" content="Una selección de cursos online de mecánica de autos, motos y electrónica, con información clara para que elijas el tuyo.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">🔧 Taller<span>Online</span></a>
+      <nav class="nav">
+        <a href="#cursos">Cursos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero-kicker">Cursos online · Aprendé a tu ritmo</p>
+      <h1>Aprendé mecánica de verdad y convertí tu pasión en oficio</h1>
+      <p class="hero-sub">
+        Reuní en un solo lugar cursos online de mecánica de autos, motos y electrónica,
+        con lo que enseña cada uno y su precio aproximado, para que elijas el tuyo sin perder tiempo.
+      </p>
+      <a href="#cursos" class="btn btn-hero">Ver los cursos</a>
+    </div>
+  </section>
+
+  <main id="cursos" class="container">
+    <div class="filtros" id="filtros" aria-label="Filtrar por categoría"></div>
+    <aside class="aviso-afiliados" role="note">
+      <span class="aviso-icono" aria-hidden="true">ℹ️</span>
+      <p>
+        <strong>Transparencia:</strong> esta página contiene enlaces de afiliado.
+        Si comprás un curso a través de ellos, puedo recibir una comisión,
+        <strong>sin ningún costo extra para vos</strong>.
+        <a href="privacidad.html#afiliados">Más información</a>
+      </p>
+    </aside>
+    <div class="grid" id="grid-productos"></div>
+  </main>
+
+  <section id="como-funciona" class="por-que">
+    <div class="container">
+      <h2>¿Cómo funciona esta página?</h2>
+      <div class="puntos">
+        <div class="punto">
+          <span class="punto-icono">📋</span>
+          <h3>Información clara</h3>
+          <p>De cada curso ves qué enseña y su precio aproximado, para comparar rápido.</p>
+        </div>
+        <div class="punto">
+          <span class="punto-icono">🔒</span>
+          <h3>Comprás en la plataforma oficial</h3>
+          <p>El botón “Ver oferta” te lleva al sitio del curso. El pago y el acceso los maneja esa plataforma, no esta página.</p>
+        </div>
+        <div class="punto">
+          <span class="punto-icono">🤝</span>
+          <h3>Sin letra chica</h3>
+          <p>Los enlaces son de afiliado y te lo digo desde el principio. Vos pagás lo mismo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#" class="logo logo-footer">🔧 Taller<span>Online</span></a>
+      <p class="aviso">
+        <strong>Aviso de afiliados:</strong> algunos enlaces de esta página son de afiliados.
+        Si comprás un curso a través de ellos, puedo recibir una comisión sin costo extra para vos.
+      </p>
+      <nav class="footer-links">
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Política de privacidad</a>
+      </nav>
+      <p class="copy">© <span id="anio"></span> TallerOnline. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidad · TallerOnline</title>
+  <meta name="description" content="Cómo trata TallerOnline la información de quienes visitan el sitio.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔧 Taller<span>Online</span></a>
+      <nav class="nav">
+        <a href="index.html#cursos">Cursos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="pagina-texto">
+      <h1>Política de privacidad</h1>
+      <!-- Cambiá esta fecha cada vez que modifiques la política -->
+      <p class="actualizado">Última actualización: 20 de diciembre de 2026</p>
+
+      <p>
+        En <strong>TallerOnline</strong> respeto tu privacidad. Esta página explica,
+        de forma simple, qué información se recopila cuando visitás el sitio y cómo se usa.
+      </p>
+
+      <h2>1. Qué información recopilo</h2>
+      <p>
+        Este sitio <strong>no tiene registro de usuarios, formularios ni base de datos</strong>.
+        No te pido nombre, correo ni ningún otro dato personal para navegarlo.
+      </p>
+      <p>
+        Como cualquier sitio web, el servidor donde está alojada la página puede guardar
+        registros técnicos básicos (por ejemplo, dirección IP, tipo de navegador y fecha de la visita)
+        para funcionar correctamente y por seguridad.
+      </p>
+
+      <h2 id="afiliados">2. Enlaces de afiliado</h2>
+      <p>
+        Esta página contiene <strong>enlaces de afiliado</strong>. Eso significa que, si hacés clic
+        en un botón como “Ver oferta” y comprás un curso, puedo recibir una comisión.
+        <strong>Para vos el precio es exactamente el mismo</strong>: no pagás nada extra.
+      </p>
+      <p>
+        Las comisiones ayudan a mantener el sitio. La comisión no cambia
+        el precio que pagás ni la información que muestro de cada curso.
+      </p>
+
+      <h2>3. Cookies</h2>
+      <p>
+        Este sitio no usa cookies propias. Sin embargo, cuando hacés clic en un enlace de afiliado
+        y llegás al sitio del vendedor, <strong>ese sitio o la red de afiliados puede guardar una cookie</strong>
+        para registrar que llegaste desde aquí y así asignar la comisión. Esas cookies son
+        responsabilidad de cada vendedor y se rigen por sus propias políticas de privacidad.
+      </p>
+      <p>
+        Podés borrar o bloquear las cookies cuando quieras desde la configuración de tu navegador.
+      </p>
+
+      <h2>4. Sitios de terceros</h2>
+      <p>
+        Los cursos se compran en plataformas externas. Una vez que salís de este sitio, no tengo
+        control sobre cómo esas plataformas tratan tus datos. Te recomiendo leer sus políticas
+        antes de comprar.
+      </p>
+
+      <h2>5. Tus derechos</h2>
+      <p>
+        Como no guardo datos personales tuyos, normalmente no hay información que consultar o borrar.
+        Si tenés alguna duda sobre tu privacidad, podés escribirme y te respondo.
+      </p>
+
+      <h2>6. Cambios en esta política</h2>
+      <p>
+        Puedo actualizar esta política si el sitio cambia (por ejemplo, si agrego estadísticas
+        de visitas o un formulario). La fecha de arriba indica la última modificación.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <p>
+        <!-- Reemplazá por tu correo real -->
+        Para consultas sobre esta política, escribime a
+        <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+        o usá la <a href="contacto.html">página de contacto</a>.
+      </p>
+
+      <a href="index.html" class="btn btn-hero volver">← Volver a los cursos</a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="aviso">
+        <strong>Aviso de afiliados:</strong> algunos enlaces de este sitio son de afiliados.
+        Si comprás un curso a través de ellos, puedo recibir una comisión sin costo extra para vos.
+      </p>
+      <nav class="footer-links">
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Política de privacidad</a>
+      </nav>
+      <p class="copy">© <span id="anio">2026</span> TallerOnline. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
