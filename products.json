@@ -1,0 +1,66 @@
+[
+  {
+    "nombre": "Mecánica Automotriz desde Cero",
+    "descripcion": "Motor, transmisión, frenos y suspensión explicados paso a paso. Ideal si nunca abriste un capó.",
+    "imagen": "img/mecanica-desde-cero.svg",
+    "precio": "US$ 29",
+    "enlace": "https://ejemplo.com/afiliado/mecanica-desde-cero",
+    "categoria": "Autos"
+  },
+  {
+    "nombre": "Diagnóstico con Escáner OBD2",
+    "descripcion": "Aprendé a leer códigos de falla, interpretar sensores y encontrar el problema en minutos.",
+    "imagen": "img/escaner-obd2.svg",
+    "precio": "US$ 35",
+    "enlace": "https://ejemplo.com/afiliado/escaner-obd2",
+    "categoria": "Electrónica"
+  },
+  {
+    "nombre": "Mecánica de Motos Profesional",
+    "descripcion": "Carburación, inyección, embrague y mantenimiento completo de motos de 2 y 4 tiempos.",
+    "imagen": "img/motos-profesional.svg",
+    "precio": "US$ 25",
+    "enlace": "https://ejemplo.com/afiliado/motos-profesional",
+    "categoria": "Motos"
+  },
+  {
+    "nombre": "Electricidad del Automóvil",
+    "descripcion": "Leé diagramas eléctricos, usá el multímetro y repará fallas de luces, arranque y carga.",
+    "imagen": "img/electricidad-auto.svg",
+    "precio": "US$ 22",
+    "enlace": "https://ejemplo.com/afiliado/electricidad-auto",
+    "categoria": "Electrónica"
+  },
+  {
+    "nombre": "Inyección Electrónica Avanzada",
+    "descripcion": "Sistemas de inyección multipunto y directa, limpieza de inyectores y programación de ECU.",
+    "imagen": "img/inyeccion-avanzada.svg",
+    "precio": "US$ 45",
+    "enlace": "https://ejemplo.com/afiliado/inyeccion-avanzada",
+    "categoria": "Autos"
+  },
+  {
+    "nombre": "Mecánica Diésel y Camiones",
+    "descripcion": "Motores diésel, common rail, turbos y mantenimiento de vehículos pesados.",
+    "imagen": "img/diesel-camiones.svg",
+    "precio": "US$ 39",
+    "enlace": "https://ejemplo.com/afiliado/diesel-camiones",
+    "categoria": "Diésel"
+  },
+  {
+    "nombre": "Autos Híbridos y Eléctricos",
+    "descripcion": "Baterías de alto voltaje, motores eléctricos y seguridad para trabajar en autos del futuro.",
+    "imagen": "img/hibridos-electricos.svg",
+    "precio": "US$ 49",
+    "enlace": "https://ejemplo.com/afiliado/hibridos-electricos",
+    "categoria": "Electrónica"
+  },
+  {
+    "nombre": "Mantenimiento Básico para Conductores",
+    "descripcion": "Cambio de aceite, filtros, neumáticos y chequeos rápidos para ahorrar en el taller.",
+    "imagen": "img/mantenimiento-basico.svg",
+    "precio": "US$ 12",
+    "enlace": "https://ejemplo.com/afiliado/mantenimiento-basico",
+    "categoria": "Autos"
+  }
+]
