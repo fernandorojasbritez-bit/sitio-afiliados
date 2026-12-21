@@ -6,5 +6,13 @@
     "precio": "PYG 331.557",
     "enlace": "https://go.hotmart.com/M109105933L",
     "categoria": "Autos"
+  },
+  {
+    "nombre": "Curso de Mecánica Automotriz (PDF)",
+    "descripcion": "Material en PDF de nivel básico a avanzado, pensado para empezar sin experiencia: motor, encendido, refrigeración, alimentación nafta y diésel, electricidad, transmisión, dirección, suspensión, frenos y neumáticos.",
+    "imagen": "img/mecanica-automotriz-pdf.svg",
+    "precio": "US$ 14,99",
+    "enlace": "https://go.hotmart.com/E109109117O",
+    "categoria": "Autos"
   }
 ]
