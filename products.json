@@ -6,5 +6,13 @@
     "precio": "PYG 331.557",
     "enlace": "https://go.hotmart.com/M109105933L",
     "categoria": "Autos"
+  },
+  {
+    "nombre": "Curso de Mecánica Completo (eBook)",
+    "descripcion": "Libro digital con los fundamentos teóricos de la mecánica: cinemática, dinámica, estática y resistencia de materiales, con ejemplos resueltos. Sirve como base técnica; no es una guía práctica de reparación de autos.",
+    "imagen": "img/mecanica-completo-ebook.svg",
+    "precio": "US$ 20",
+    "enlace": "https://go.hotmart.com/T109108899D",
+    "categoria": "Teoría"
   }
 ]
