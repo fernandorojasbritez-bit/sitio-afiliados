@@ -14,5 +14,13 @@
     "precio": "US$ 14,99",
     "enlace": "https://go.hotmart.com/E109109117O",
     "categoria": "Autos"
+  },
+  {
+    "nombre": "Mecánica de Motos VIP",
+    "descripcion": "Curso en video de nivel básico a avanzado para aprender a reparar y mantener motos. Según el productor, incluye más de 300 lecciones en Full HD con animaciones 3D, acceso de por vida y manuales de servicio.",
+    "imagen": "img/mecanica-motos-vip.svg",
+    "precio": "US$ 393",
+    "enlace": "https://go.hotmart.com/C109109385I",
+    "categoria": "Motos"
   }
 ]
