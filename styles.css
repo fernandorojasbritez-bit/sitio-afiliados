@@ -397,3 +397,44 @@ img { max-width: 100%; display: block; }
     padding: 24px 18px;
   }
 }
+
+/* ===== Página de contacto ===== */
+.contacto-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0 8px;
+}
+
+.pagina-texto a.contacto-opcion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pagina-texto a.contacto-opcion:hover {
+  border-color: var(--acento);
+  box-shadow: var(--sombra);
+}
+
+.contacto-icono { font-size: 1.8rem; }
+
+.contacto-dato {
+  display: block;
+  color: var(--suave);
+  font-size: 0.92rem;
+  word-break: break-all;
+}
+
+.contacto-notas {
+  padding-left: 20px;
+  color: var(--suave);
+}
+
+.contacto-notas li { margin-bottom: 8px; }

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto · TallerOnline</title>
+  <meta name="description" content="Escribime si tenés dudas sobre algún curso de mecánica o sobre esta página.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🔧 Taller<span>Online</span></a>
+      <nav class="nav">
+        <a href="index.html#cursos">Cursos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="pagina-texto">
+      <h1>Contacto</h1>
+      <p>
+        ¿Tenés una duda sobre algún curso, encontraste un enlace que no funciona
+        o querés sugerir un curso para agregar? Escribime por donde te quede más cómodo.
+      </p>
+
+      <div class="contacto-opciones">
+        <!-- ===== CAMBIÁ ACÁ TU CORREO (está 2 veces en la línea de abajo) ===== -->
+        <a class="contacto-opcion" href="mailto:contacto@ejemplo.com?subject=Consulta%20desde%20TallerOnline">
+          <span class="contacto-icono" aria-hidden="true">✉️</span>
+          <span>
+            <strong>Correo electrónico</strong>
+            <span class="contacto-dato">contacto@ejemplo.com</span>
+          </span>
+        </a>
+
+        <!-- ===== WHATSAPP (opcional) =====
+             Poné tu número con código de país, sin +, espacios ni guiones.
+             Ejemplos: Argentina 5491123456789 · México 5215512345678 · Paraguay 595981123456
+             Si no querés WhatsApp, borrá todo este bloque: desde este comentario hasta el cierre del enlace (la línea que dice solo "a" con barra). -->
+        <a class="contacto-opcion" href="https://wa.me/000000000000?text=Hola%2C%20te%20escribo%20desde%20TallerOnline" target="_blank" rel="noopener">
+          <span class="contacto-icono" aria-hidden="true">💬</span>
+          <span>
+            <strong>WhatsApp</strong>
+            <span class="contacto-dato">Escribime un mensaje</span>
+          </span>
+        </a>
+      </div>
+
+      <h2>Antes de escribir</h2>
+      <ul class="contacto-notas">
+        <li>
+          <strong>Problemas con un curso que ya compraste</strong> (acceso, pagos, reembolsos):
+          escribile directamente a la plataforma donde lo compraste. Esta página solo recomienda
+          cursos; no los vende ni maneja los pagos.
+        </li>
+        <li>
+          Respondo lo antes posible, normalmente en pocos días.
+        </li>
+      </ul>
+
+      <a href="index.html" class="btn btn-hero volver">← Volver a los cursos</a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="aviso">
+        <strong>Aviso de afiliados:</strong> algunos enlaces de este sitio son de afiliados.
+        Si comprás un curso a través de ellos, puedo recibir una comisión sin costo extra para vos.
+      </p>
+      <nav class="footer-links">
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Política de privacidad</a>
+      </nav>
+      <p class="copy">© <span id="anio">2026</span> TallerOnline. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
