@@ -51,6 +51,7 @@ img { max-width: 100%; display: block; }
 }
 
 .logo {
+  white-space: nowrap;
   font-weight: 800;
   font-size: 1.25rem;
   color: #fff;
@@ -62,6 +63,7 @@ img { max-width: 100%; display: block; }
 .nav { display: flex; gap: 22px; }
 
 .nav a {
+  white-space: nowrap;
   color: #cbd5e1;
   text-decoration: none;
   font-weight: 500;
@@ -161,7 +163,8 @@ img { max-width: 100%; display: block; }
 /* ===== Grid de productos ===== */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+  justify-content: center;
   gap: 24px;
   padding-bottom: 64px;
 }
@@ -329,8 +332,8 @@ img { max-width: 100%; display: block; }
   .filtro { flex: 0 0 auto; }
 }
 
-@media (max-width: 380px) {
-  .nav a:last-child { display: none; }
+@media (max-width: 480px) {
+  .nav-opcional { display: none; }
 }
 
 /* ===== Aviso de afiliados ===== */
@@ -438,3 +441,7 @@ img { max-width: 100%; display: block; }
 }
 
 .contacto-notas li { margin-bottom: 8px; }
+
+/* Oculta los filtros cuando hay menos de 2 categorías */
+.filtros[hidden] { display: none; }
+.filtros[hidden] + .aviso-afiliados { margin-top: 28px; }

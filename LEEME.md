@@ -33,7 +33,7 @@ Todos los productos están en **`products.json`**. No hace falta tocar ningún o
 
 ```json
   {
-    "nombre": "Mantenimiento Básico para Conductores",
+    "nombre": "Curso de Mecánica Básica",
     ...
     "categoria": "Autos"
   },                         <- la coma que agregaste
